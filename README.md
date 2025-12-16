@@ -4,32 +4,239 @@ A production-ready, Aave-inspired ERC-20 staking protocol with dynamic rewards, 
 
 ## Architecture
 
+```mermaid
+flowchart TB
+    subgraph Frontend["Frontend (Next.js 15)"]
+        direction TB
+        UI[UI Components]
+        Wagmi[Wagmi + Viem]
+        Providers[Web3 Providers]
+
+        UI --> Wagmi
+        Wagmi --> Providers
+    end
+
+    subgraph Blockchain["Ethereum / Sepolia"]
+        direction TB
+        subgraph Proxy["ERC1967 Proxy (UUPS)"]
+            StakingPool[StakingPool Implementation]
+        end
+
+        StakeToken[StakeToken - STK]
+        RewardToken[RewardToken - RWD]
+
+        StakingPool -->|"transferFrom"| StakeToken
+        StakingPool -->|"mint rewards"| RewardToken
+    end
+
+    Frontend <-->|"RPC Calls"| Blockchain
+
+    style Frontend fill:#1a1a2e,stroke:#7c3aed,color:#fff
+    style Blockchain fill:#1a1a2e,stroke:#06b6d4,color:#fff
+    style Proxy fill:#2d2d44,stroke:#7c3aed,color:#fff
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                         FRONTEND                                 │
-│  Next.js 15 + TypeScript + Wagmi + Viem + Tailwind v4           │
-│  ┌─────────────┬─────────────┬─────────────┬─────────────┐     │
-│  │   Wallet    │  Balances   │   Staking   │   Rewards   │     │
-│  │   Connect   │   Display   │   Actions   │   Claim     │     │
-│  └─────────────┴─────────────┴─────────────┴─────────────┘     │
-└────────────────────────────┬────────────────────────────────────┘
-                             │ RPC (Viem)
-┌────────────────────────────┴────────────────────────────────────┐
-│                      SMART CONTRACTS                             │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │              ERC1967 Proxy (UUPS)                        │   │
-│  │  ┌─────────────────────────────────────────────────┐    │   │
-│  │  │         StakingPool Implementation              │    │   │
-│  │  │  - Multi-pool (Linear + Compound)               │    │   │
-│  │  │  - Lazy reward calculation                      │    │   │
-│  │  │  - On-chain APY                                 │    │   │
-│  │  └─────────────────────────────────────────────────┘    │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│  ┌──────────────────┐        ┌──────────────────┐              │
-│  │   StakeToken     │        │   RewardToken    │              │
-│  │   (mintForDemo)  │        │  (onlyStaking)   │              │
-│  └──────────────────┘        └──────────────────┘              │
-└─────────────────────────────────────────────────────────────────┘
+
+## Smart Contract Architecture
+
+```mermaid
+classDiagram
+    class StakingPool {
+        +UUPS Upgradeable
+        +stake(amount, poolId)
+        +unstake(stakeIndex)
+        +claimRewards(stakeIndex)
+        +claimAllRewards()
+        +emergencyWithdraw(stakeIndex)
+        +pendingRewards(user, index)
+        +getPoolAPY(poolId)
+        -_calculateRewards()
+    }
+
+    class StakeToken {
+        +ERC20Upgradeable
+        +mintForDemo()
+        +hasMintedDemo(address)
+        -_hasMinted mapping
+    }
+
+    class RewardToken {
+        +ERC20Upgradeable
+        +mint(to, amount)
+        +setStakingPool(address)
+        -onlyStakingPool modifier
+    }
+
+    class Pool {
+        <<struct>>
+        +uint256 multiplier
+        +uint256 totalStaked
+        +bool active
+    }
+
+    class Stake {
+        <<struct>>
+        +uint256 amount
+        +uint256 poolId
+        +uint256 startTime
+        +uint256 lastClaimTime
+        +uint256 claimedRewards
+    }
+
+    StakingPool --> StakeToken : transfers
+    StakingPool --> RewardToken : mints
+    StakingPool *-- Pool : manages
+    StakingPool *-- Stake : tracks
+```
+
+## Staking Flow
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant User
+    participant Frontend
+    participant StakingPool
+    participant StakeToken
+    participant RewardToken
+
+    Note over User,RewardToken: Staking Flow
+
+    User->>Frontend: Enter stake amount
+    Frontend->>StakeToken: approve(stakingPool, amount)
+    StakeToken-->>Frontend: Approval confirmed
+
+    Frontend->>StakingPool: stake(amount, poolId)
+    StakingPool->>StakeToken: transferFrom(user, pool, amount)
+    StakingPool-->>Frontend: Stake created
+    Frontend-->>User: Success notification
+
+    Note over User,RewardToken: Claim Rewards Flow
+
+    User->>Frontend: Click "Claim Rewards"
+    Frontend->>StakingPool: claimRewards(stakeIndex)
+    StakingPool->>StakingPool: _calculateRewards()
+    StakingPool->>RewardToken: mint(user, rewards)
+    RewardToken-->>User: RWD tokens received
+
+    Note over User,RewardToken: Unstake Flow
+
+    User->>Frontend: Click "Unstake"
+    Frontend->>StakingPool: unstake(stakeIndex)
+    StakingPool->>RewardToken: mint(user, pendingRewards)
+    StakingPool->>StakeToken: transfer(user, stakedAmount)
+    StakeToken-->>User: STK tokens returned
+```
+
+## Reward Calculation Flow
+
+```mermaid
+flowchart LR
+    subgraph Inputs
+        A[Staked Amount]
+        B[Time Delta]
+        C[Emission Rate]
+        D[Pool Multiplier]
+    end
+
+    subgraph Calculation
+        E[/"rewards = (amount × time × rate × multiplier) / PRECISION"/]
+    end
+
+    subgraph Pools
+        F[Linear Pool<br/>1.0x Multiplier]
+        G[Compound Pool<br/>1.5x Multiplier]
+    end
+
+    A --> E
+    B --> E
+    C --> E
+    D --> E
+
+    F --> D
+    G --> D
+
+    E --> H[Pending Rewards]
+
+    style E fill:#7c3aed,stroke:#fff,color:#fff
+    style H fill:#06b6d4,stroke:#fff,color:#fff
+```
+
+## Frontend Architecture
+
+```mermaid
+flowchart TB
+    subgraph App["App Layer"]
+        Layout[layout.tsx]
+        Page[page.tsx]
+    end
+
+    subgraph Features["Feature Modules"]
+        Wallet[wallet/]
+        Balances[balances/]
+        Staking[staking/]
+        Rewards[rewards/]
+        Demo[demo/]
+    end
+
+    subgraph Components["Shared Components"]
+        Button[Button]
+        Card[Card]
+        Input[Input]
+        Modal[Modal]
+        Skeleton[Skeleton]
+    end
+
+    subgraph Providers["Providers"]
+        Web3Provider[Web3Provider]
+        QueryClient[QueryClient]
+    end
+
+    Layout --> Page
+    Page --> Features
+
+    Wallet --> Components
+    Balances --> Components
+    Staking --> Components
+    Rewards --> Components
+    Demo --> Components
+
+    Features --> Providers
+    Providers --> Wagmi[Wagmi Config]
+
+    style App fill:#1a1a2e,stroke:#7c3aed,color:#fff
+    style Features fill:#2d2d44,stroke:#06b6d4,color:#fff
+    style Components fill:#2d2d44,stroke:#22c55e,color:#fff
+    style Providers fill:#2d2d44,stroke:#f59e0b,color:#fff
+```
+
+## User Journey
+
+```mermaid
+stateDiagram-v2
+    [*] --> Disconnected
+
+    Disconnected --> Connected: Connect Wallet
+    Connected --> Disconnected: Disconnect
+
+    Connected --> HasTokens: Mint Demo Tokens
+    Connected --> HasTokens: Already has STK
+
+    HasTokens --> Staking: Approve & Stake
+    Staking --> HasStakes: Stake Confirmed
+
+    HasStakes --> Staking: Stake More
+    HasStakes --> ClaimRewards: Claim
+    HasStakes --> Unstaked: Unstake
+
+    ClaimRewards --> HasStakes: Continue Staking
+    Unstaked --> HasTokens: Stake Again
+    Unstaked --> [*]: Exit
+
+    note right of HasStakes
+        Rewards accumulate
+        over time based on
+        pool multiplier
+    end note
 ```
 
 ## Features
@@ -91,13 +298,11 @@ pnpm dev
 
 ## Contract Addresses (Sepolia)
 
-After deployment, update your `.env.local`:
-
-```env
-NEXT_PUBLIC_STAKE_TOKEN_ADDRESS=<deployed_address>
-NEXT_PUBLIC_REWARD_TOKEN_ADDRESS=<deployed_address>
-NEXT_PUBLIC_STAKING_POOL_ADDRESS=<deployed_address>
-```
+| Contract | Address |
+|----------|---------|
+| StakeToken | `0xFEFc02B63bB6081c01ed254975987bD06d703D80` |
+| RewardToken | `0x703a5b16492844cF66796d7fe00F31D8786c30dc` |
+| StakingPool | `0xdc265FB0eb0630fB435911aDDA57FDEE7E57B14C` |
 
 ## Contract Documentation
 
