@@ -1,0 +1,132 @@
+@reference "../../../app/globals.css";
+
+.input-wrapper {
+  @apply relative flex flex-col gap-1.5;
+}
+
+.input__label {
+  @apply text-sm font-medium;
+  color: var(--color-foreground);
+}
+
+.input__container {
+  @apply relative flex items-center;
+}
+
+.input {
+  @apply w-full px-4 py-2.5;
+  @apply rounded-lg;
+  @apply transition-all duration-200;
+  background-color: var(--color-surface-1);
+  border: 1px solid var(--color-border-muted);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+.input::placeholder {
+  color: var(--color-foreground-muted);
+  opacity: 0.6;
+}
+
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary-500);
+  background-color: var(--color-surface-2);
+  box-shadow:
+    0 0 0 3px oklch(0.65 0.22 280 / 0.15),
+    0 0 20px oklch(0.65 0.22 280 / 0.1);
+}
+
+
+.input:hover:not(:focus):not(:disabled) {
+  border-color: var(--color-border);
+  background-color: var(--color-surface-2);
+}
+
+.input--error {
+  border-color: var(--color-danger-500);
+}
+
+.input--error:focus {
+  border-color: var(--color-danger-500);
+  box-shadow:
+    0 0 0 3px oklch(0.65 0.22 25 / 0.15),
+    0 0 20px oklch(0.65 0.22 25 / 0.1);
+}
+
+.input--disabled {
+  background-color: var(--color-surface-1);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+
+.input--sm {
+  @apply px-3 py-2 text-sm;
+  border-radius: var(--radius-md);
+}
+
+.input--md {
+  @apply px-4 py-2.5 text-base;
+  border-radius: var(--radius-md);
+}
+
+.input--lg {
+  @apply px-5 py-3 text-lg;
+  border-radius: var(--radius-lg);
+}
+
+
+.input--with-suffix {
+  @apply pr-20;
+}
+
+.input__suffix {
+  @apply absolute right-3;
+  @apply text-sm;
+  @apply pointer-events-none;
+  color: var(--color-foreground-muted);
+  font-family: var(--font-mono);
+}
+
+
+.input__max-button {
+  @apply absolute right-3;
+  @apply px-2.5 py-1 text-xs font-semibold;
+  @apply rounded;
+  @apply transition-all duration-150;
+  background: linear-gradient(
+    135deg,
+    oklch(0.65 0.22 280 / 0.2),
+    oklch(0.75 0.18 195 / 0.2)
+  );
+  color: var(--color-primary-300);
+  border: 1px solid oklch(0.65 0.22 280 / 0.3);
+}
+
+.input__max-button:hover {
+  background: linear-gradient(
+    135deg,
+    oklch(0.65 0.22 280 / 0.3),
+    oklch(0.75 0.18 195 / 0.3)
+  );
+  color: var(--color-primary-200);
+  border-color: oklch(0.65 0.22 280 / 0.5);
+}
+
+.input__max-button:active {
+  transform: scale(0.95);
+}
+
+
+.input__error {
+  @apply text-sm;
+  color: var(--color-danger-400);
+}
+
+
+.input__helper {
+  @apply text-sm;
+  color: var(--color-foreground-muted);
+}

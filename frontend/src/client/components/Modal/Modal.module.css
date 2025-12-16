@@ -1,0 +1,105 @@
+@reference "../../../app/globals.css";
+
+.modal {
+  @apply fixed inset-0 z-50;
+  @apply flex items-center justify-center;
+  @apply p-4;
+}
+
+
+.modal__overlay {
+  @apply fixed inset-0;
+  background: oklch(0.12 0.02 260 / 0.8);
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.2s ease-out;
+}
+
+
+.modal__content {
+  @apply relative z-10;
+  @apply rounded-2xl shadow-xl;
+  @apply w-full max-w-md;
+  @apply max-h-[90vh] overflow-hidden;
+  @apply flex flex-col;
+  background-color: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  animation: slideUp 0.3s ease-out;
+}
+
+.modal__content--sm {
+  @apply max-w-sm;
+}
+
+.modal__content--md {
+  @apply max-w-md;
+}
+
+.modal__content--lg {
+  @apply max-w-lg;
+}
+
+.modal__content--xl {
+  @apply max-w-xl;
+}
+
+
+.modal__header {
+  @apply px-6 py-4;
+  @apply flex items-center justify-between;
+  @apply flex-shrink-0;
+  border-bottom: 1px solid var(--color-border-muted);
+}
+
+.modal__title {
+  @apply text-lg font-semibold;
+  font-family: var(--font-heading);
+  color: var(--color-foreground);
+}
+
+.modal__close {
+  @apply p-1.5 rounded-lg;
+  @apply transition-all duration-150;
+  color: var(--color-foreground-muted);
+}
+
+.modal__close:hover {
+  color: var(--color-foreground);
+  background-color: var(--color-surface-3);
+}
+
+
+.modal__body {
+  @apply px-6 py-4;
+  @apply overflow-y-auto;
+  @apply flex-1;
+}
+
+
+.modal__footer {
+  @apply px-6 py-4;
+  @apply flex items-center justify-end gap-3;
+  @apply flex-shrink-0;
+  border-top: 1px solid var(--color-border-muted);
+  background-color: var(--color-surface-1);
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

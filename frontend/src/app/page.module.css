@@ -1,0 +1,164 @@
+@reference "./globals.css";
+
+.page {
+  @apply min-h-screen;
+  background-color: var(--color-background);
+  position: relative;
+}
+
+
+.header {
+  @apply sticky top-0 z-40;
+  background: oklch(0.12 0.02 260 / 0.8);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--color-border-muted);
+}
+
+.header__container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  @apply flex items-center justify-between h-16;
+}
+
+.header__logo {
+  @apply flex items-center gap-3;
+}
+
+.header__logo-icon {
+  @apply w-9 h-9 rounded-lg;
+  @apply flex items-center justify-center;
+  @apply text-white font-bold text-sm;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-500),
+    var(--color-accent-500)
+  );
+  box-shadow: var(--shadow-glow-primary);
+}
+
+.header__logo-text {
+  @apply font-bold text-lg;
+  font-family: var(--font-heading);
+  color: var(--color-foreground);
+  letter-spacing: -0.02em;
+}
+
+.header__network {
+  @apply hidden sm:flex items-center gap-2;
+  @apply px-3 py-1.5 rounded-full;
+  @apply text-xs font-medium;
+  background: oklch(0.70 0.20 155 / 0.15);
+  color: var(--color-success-400);
+  border: 1px solid oklch(0.70 0.20 155 / 0.3);
+}
+
+.header__network-dot {
+  @apply w-2 h-2 rounded-full;
+  background-color: var(--color-success-500);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+
+.main {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8;
+  position: relative;
+  z-index: 1;
+}
+
+
+.hero {
+  @apply text-center mb-12;
+}
+
+.hero__title {
+  @apply text-4xl sm:text-5xl font-bold mb-4;
+  font-family: var(--font-heading);
+  background: linear-gradient(
+    135deg,
+    var(--color-foreground),
+    var(--color-primary-400),
+    var(--color-accent-400)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.03em;
+}
+
+.hero__subtitle {
+  @apply text-lg max-w-2xl mx-auto;
+  color: var(--color-foreground-muted);
+}
+
+
+.connect-prompt {
+  @apply max-w-md mx-auto text-center py-16;
+}
+
+.connect-prompt__icon {
+  @apply w-16 h-16 mx-auto mb-6;
+  color: var(--color-foreground-muted);
+  opacity: 0.6;
+}
+
+.connect-prompt__title {
+  @apply text-xl font-semibold mb-2;
+  font-family: var(--font-heading);
+  color: var(--color-foreground);
+}
+
+.connect-prompt__text {
+  @apply mb-6;
+  color: var(--color-foreground-muted);
+}
+
+
+.dashboard {
+  @apply grid grid-cols-1 lg:grid-cols-3 gap-6;
+}
+
+.dashboard__sidebar {
+  @apply space-y-6;
+}
+
+.dashboard__main {
+  @apply lg:col-span-2 space-y-6;
+}
+
+
+.section {
+  @apply rounded-2xl overflow-hidden;
+  background-color: var(--color-surface-2);
+  border: 1px solid var(--color-border-muted);
+  transition: all 0.2s ease-out;
+}
+
+.section:hover {
+  border-color: var(--color-border);
+}
+
+.section__header {
+  @apply px-6 py-4;
+  @apply flex items-center justify-between;
+  border-bottom: 1px solid var(--color-border-muted);
+}
+
+.section__title {
+  @apply text-lg font-semibold;
+  font-family: var(--font-heading);
+  color: var(--color-foreground);
+  letter-spacing: -0.02em;
+}
+
+.section__body {
+  @apply p-6;
+}
+
+
+.stats-grid {
+  @apply grid grid-cols-2 gap-4;
+}

@@ -1,0 +1,69 @@
+@reference "../../../app/globals.css";
+
+.skeleton {
+  @apply rounded;
+  @apply relative overflow-hidden;
+  background-color: var(--color-surface-3);
+}
+
+
+.skeleton--shimmer::after {
+  content: "";
+  @apply absolute inset-0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    oklch(0.35 0.03 260 / 0.3),
+    transparent
+  );
+  animation: shimmer 1.5s ease-in-out infinite;
+  transform: translateX(-100%);
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+
+.skeleton--text {
+  @apply h-4 w-full;
+}
+
+.skeleton--title {
+  @apply h-6 w-3/4;
+}
+
+.skeleton--avatar {
+  @apply h-10 w-10 rounded-full;
+}
+
+.skeleton--button {
+  @apply h-10 w-24 rounded-lg;
+}
+
+.skeleton--card {
+  @apply h-32 w-full rounded-xl;
+}
+
+.skeleton--input {
+  @apply h-10 w-full rounded-lg;
+}
+
+
+.skeleton--sm {
+  @apply h-3;
+}
+
+.skeleton--md {
+  @apply h-4;
+}
+
+.skeleton--lg {
+  @apply h-6;
+}
+
+.skeleton--xl {
+  @apply h-8;
+}

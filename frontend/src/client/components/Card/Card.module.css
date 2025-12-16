@@ -1,0 +1,127 @@
+@reference "../../../app/globals.css";
+
+.card {
+  @apply rounded-xl overflow-hidden;
+  background-color: var(--color-surface-2);
+  border: 1px solid var(--color-border-muted);
+  position: relative;
+  transition: all 0.2s ease-out;
+}
+
+
+.card--default {
+  @apply shadow-md;
+}
+
+.card--elevated {
+  @apply shadow-xl;
+  background-color: var(--color-surface-3);
+}
+
+.card--glass {
+  background: oklch(0.18 0.025 260 / 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid oklch(0.30 0.03 260 / 0.3);
+}
+
+.card--glow {
+  background-color: var(--color-surface-2);
+  box-shadow: var(--shadow-glow-primary);
+}
+
+
+.card--gradient-border {
+  background: var(--color-surface-2);
+  border: none;
+  position: relative;
+}
+
+.card--gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-500),
+    var(--color-accent-500)
+  );
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.card--gradient-border:hover::before {
+  opacity: 1;
+}
+
+
+.card--interactive {
+  @apply cursor-pointer;
+}
+
+.card--interactive:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 20px -8px rgb(0 0 0 / 0.4),
+    0 4px 8px -2px rgb(0 0 0 / 0.2);
+  border-color: var(--color-border);
+}
+
+.card--interactive:active {
+  transform: translateY(0);
+}
+
+
+.card--interactive.card--gradient-border:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    var(--shadow-glow-primary),
+    0 12px 20px -8px rgb(0 0 0 / 0.4);
+}
+
+
+.card__header {
+  @apply px-6 py-4;
+  @apply flex items-center justify-between;
+  border-bottom: 1px solid var(--color-border-muted);
+}
+
+.card__title {
+  @apply text-lg font-semibold;
+  font-family: var(--font-heading);
+  color: var(--color-foreground);
+  letter-spacing: -0.02em;
+}
+
+.card__subtitle {
+  @apply text-sm mt-0.5;
+  color: var(--color-foreground-muted);
+}
+
+.card__action {
+  @apply flex-shrink-0;
+}
+
+
+.card__body {
+  @apply px-6 py-4;
+}
+
+.card__body--compact {
+  @apply py-3;
+}
+
+.card__body--spacious {
+  @apply py-6;
+}
+
+
+.card__footer {
+  @apply px-6 py-4;
+  border-top: 1px solid var(--color-border-muted);
+  background-color: var(--color-surface-1);
+}

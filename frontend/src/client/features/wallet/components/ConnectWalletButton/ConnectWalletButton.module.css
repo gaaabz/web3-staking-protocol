@@ -1,0 +1,156 @@
+@reference "../../../../../app/globals.css";
+
+.wallet-button {
+  @apply relative;
+}
+
+.wallet-button__trigger {
+  @apply inline-flex items-center gap-2;
+  @apply px-4 py-2.5 rounded-lg;
+  @apply font-medium text-sm;
+  @apply transition-all duration-150;
+}
+
+.wallet-button__trigger--connect {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-500),
+    var(--color-accent-500)
+  );
+  color: white;
+  border: none;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.2),
+    inset 0 1px 0 rgb(255 255 255 / 0.15);
+}
+
+.wallet-button__trigger--connect:hover:not(:disabled) {
+  box-shadow:
+    var(--shadow-glow-primary),
+    0 4px 12px rgb(0 0 0 / 0.3);
+  filter: brightness(1.1);
+}
+
+.wallet-button__trigger--connect:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.wallet-button__trigger--connected {
+  background-color: var(--color-surface-2);
+  border: 1px solid var(--color-border-muted);
+  color: var(--color-foreground);
+}
+
+.wallet-button__trigger--connected:hover {
+  background-color: var(--color-surface-3);
+  border-color: var(--color-border);
+}
+
+.wallet-button__trigger--wrong-network {
+  background: linear-gradient(
+    135deg,
+    var(--color-warning-500),
+    var(--color-warning-600)
+  );
+  color: white;
+  border: none;
+}
+
+.wallet-button__trigger--wrong-network:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.wallet-button__address {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.wallet-button__indicator {
+  @apply w-2 h-2 rounded-full;
+  background-color: var(--color-success-500);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+
+.wallet-button__dropdown {
+  @apply absolute right-0 top-full mt-2;
+  @apply w-64 p-2;
+  @apply rounded-xl shadow-xl;
+  @apply z-50;
+  background-color: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  animation: slideDown 0.2s ease-out;
+}
+
+.wallet-button__dropdown-item {
+  @apply w-full px-3 py-2.5 rounded-lg;
+  @apply flex items-center gap-3;
+  @apply text-sm;
+  @apply transition-all duration-150;
+  color: var(--color-foreground);
+}
+
+.wallet-button__dropdown-item:hover {
+  background-color: var(--color-surface-3);
+}
+
+.wallet-button__dropdown-item--danger {
+  color: var(--color-danger-400);
+}
+
+.wallet-button__dropdown-item--danger:hover {
+  background-color: oklch(0.65 0.22 25 / 0.1);
+}
+
+.wallet-button__dropdown-divider {
+  @apply my-2;
+  border-top: 1px solid var(--color-border-muted);
+}
+
+.wallet-button__connector-icon {
+  @apply w-6 h-6 rounded-lg;
+}
+
+
+.connectors-list {
+  @apply space-y-2;
+}
+
+.connector-button {
+  @apply w-full px-4 py-3 rounded-lg;
+  @apply flex items-center gap-3;
+  @apply transition-all duration-150;
+  background-color: var(--color-surface-1);
+  border: 1px solid var(--color-border-muted);
+}
+
+.connector-button:hover {
+  background-color: var(--color-surface-2);
+  border-color: var(--color-primary-500);
+  box-shadow: 0 0 0 3px oklch(0.65 0.22 280 / 0.1);
+}
+
+.connector-button__icon {
+  @apply w-8 h-8 rounded-lg;
+}
+
+.connector-button__name {
+  @apply font-medium;
+  color: var(--color-foreground);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

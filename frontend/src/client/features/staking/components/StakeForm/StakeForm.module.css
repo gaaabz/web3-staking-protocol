@@ -1,0 +1,103 @@
+@reference "../../../../../app/globals.css";
+
+.stake-form {
+  @apply space-y-6;
+}
+
+.stake-form__input-group {
+  @apply space-y-4;
+}
+
+.stake-form__balance {
+  @apply flex items-center justify-between;
+  @apply text-sm;
+  color: var(--color-foreground-muted);
+}
+
+.stake-form__max-btn {
+  @apply font-medium cursor-pointer;
+  @apply transition-colors duration-150;
+  color: var(--color-primary-400);
+}
+
+.stake-form__max-btn:hover {
+  color: var(--color-primary-300);
+}
+
+.stake-form__pool-selector {
+  @apply space-y-3;
+}
+
+.stake-form__pool-label {
+  @apply text-sm font-medium;
+  color: var(--color-foreground);
+}
+
+.stake-form__pool-options {
+  @apply grid grid-cols-2 gap-3;
+}
+
+.stake-form__pool-option {
+  @apply p-4 rounded-xl;
+  @apply cursor-pointer;
+  @apply transition-all duration-200;
+  background-color: var(--color-surface-1);
+  border: 2px solid var(--color-border-muted);
+}
+
+.stake-form__pool-option:hover {
+  border-color: var(--color-border);
+  background-color: var(--color-surface-2);
+}
+
+.stake-form__pool-option--selected {
+  border-color: var(--color-primary-500);
+  background-color: oklch(0.65 0.22 280 / 0.1);
+  box-shadow: 0 0 0 3px oklch(0.65 0.22 280 / 0.1);
+}
+
+.stake-form__pool-name {
+  @apply font-medium;
+  font-family: var(--font-heading);
+  color: var(--color-foreground);
+}
+
+.stake-form__pool-apy {
+  @apply text-lg font-bold mt-1;
+  font-family: var(--font-mono);
+  color: var(--color-primary-400);
+}
+
+.stake-form__pool-desc {
+  @apply text-xs mt-1;
+  color: var(--color-foreground-muted);
+}
+
+.stake-form__pool-badge {
+  @apply inline-flex items-center px-2 py-0.5 rounded-full;
+  @apply text-xs font-medium;
+  @apply mt-2;
+  background: oklch(0.70 0.20 155 / 0.15);
+  color: var(--color-success-400);
+  border: 1px solid oklch(0.70 0.20 155 / 0.3);
+}
+
+.stake-form__actions {
+  @apply space-y-3;
+}
+
+.stake-form__error {
+  @apply p-3 rounded-lg;
+  @apply text-sm;
+  background-color: oklch(0.65 0.22 25 / 0.1);
+  color: var(--color-danger-400);
+  border: 1px solid oklch(0.65 0.22 25 / 0.2);
+}
+
+.stake-form__success {
+  @apply p-3 rounded-lg;
+  @apply text-sm;
+  background-color: oklch(0.70 0.20 155 / 0.1);
+  color: var(--color-success-400);
+  border: 1px solid oklch(0.70 0.20 155 / 0.2);
+}
